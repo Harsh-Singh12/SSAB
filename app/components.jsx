@@ -14,5 +14,5 @@ export function ProductLinks() {
 }
 
 export function ContactBanner() {
-  return <section className="wrap"><div className="banner"><div><h2>Planning a private-label range?</h2><p>Bring your product brief, volume estimates and target launch date.</p></div><a className="button" href="/contact/">Contact SSAB <span aria-hidden="true">↗</span></a></div></section>;
+  return <section className="wrap"><div className="banner"><div><h2>Planning a private-label range?</h2><p>Bring your product brief, volume estimates and target launch date.</p></div><a className="button" href="/contact/#business-enquiries">Contact SSAB <span aria-hidden="true">↗</span></a></div></section>;
 }

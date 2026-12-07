@@ -1,5 +1,6 @@
 import './globals.css';
 import { company, navigation } from './content';
+import { MainNavigation } from './navigation';
 
 export const metadata = {
   title: { default: 'SSAB Appliances | Private-label sourcing', template: '%s | SSAB Appliances' },
@@ -17,11 +18,11 @@ export default function Layout({ children }) {
               <span className="mark" aria-hidden="true"><i /><i /><i /></span>
               <span>SSAB <small>APPLIANCES</small></span>
             </a>
-            <nav aria-label="Main navigation">{navigation.map(([label, href]) => <a key={href} href={href}>{label}</a>)}</nav>
+            <MainNavigation />
             <a className="button header-cta" href="/contact/">Get in touch <span aria-hidden="true">↗</span></a>
           </div>
         </header>
-        <main id="main">{children}</main>
+        <main id="main" tabIndex={-1}>{children}</main>
         <footer className="footer"><div className="wrap footer-inner">
           <div><a className="footer-brand" href="/">SSAB Appliances</a><p>{company}</p></div>
           <nav aria-label="Footer navigation">{navigation.map(([label, href]) => <a key={href} href={href}>{label}</a>)}</nav>

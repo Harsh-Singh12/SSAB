@@ -28,7 +28,7 @@ h2 { font-size: clamp(1.65rem, 3vw, 2.65rem); }
 .mark i { display: block; width: 24px; height: 6px; background: var(--orange); transform: skewX(-27deg); }
 .mark i:nth-child(2) { margin-left: 5px; }
 .header nav, .footer nav { display: flex; flex-wrap: wrap; gap: .65rem 1.65rem; font-size: .88rem; font-weight: 650; }
-nav a:hover, .text-link:hover { text-decoration: underline; text-underline-offset: .28em; }
+nav a[aria-current="page"], nav a:hover, .text-link:hover { text-decoration: underline; text-underline-offset: .28em; }
 .button { display: inline-flex; align-items: center; justify-content: center; gap: .9rem; background: var(--green); color: white; line-height: 1.25; padding: .95rem 1.25rem; font-weight: 680; font-size: .9rem; border-radius: 4px; }
 .button:hover { background: #265747; }
 .header-cta { background: transparent; border: 1px solid var(--line); color: var(--green); }
@@ -45,6 +45,11 @@ nav a:hover, .text-link:hover { text-decoration: underline; text-underline-offse
 .text-link span { margin-left: .35rem; }
 .hero-visual { display: block; width: 100%; height: auto; border-radius: 7px; }
 .section { padding-block: 4rem; }
+.benefits { background: var(--cream); margin-bottom: 4rem; }
+.benefit-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; }
+.benefit-grid > div { border-top: 1px solid #b8c3b9; padding-top: 1rem; }
+.benefit-grid h3 { margin: 0 0 .4rem; font-size: 1.05rem; }
+.benefit-grid p { color: var(--muted); }
 .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 1.2rem; flex-wrap: wrap; margin-bottom: 1.7rem; }
 .product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: .8rem; }
 .product-card { display: grid; position: relative; gap: 1rem; border: 1px solid var(--line); padding: 1.25rem; border-radius: 5px; }
@@ -62,11 +67,14 @@ nav a:hover, .text-link:hover { text-decoration: underline; text-underline-offse
 .split .text-link { display: inline-block; margin-top: 1rem; }
 .details { margin-top: 2.5rem; }
 .detail { padding-block: 1.75rem; border-top: 1px solid var(--line); scroll-margin-top: 1.5rem; }
-.workflow { margin: 0; padding-left: 2em; display: grid; gap: 1.5rem; }
+.workflow { margin: 0 0 2rem; padding-left: 2em; display: grid; gap: 1.5rem; }
 .workflow li { padding: 0 0 1.5rem .75rem; border-bottom: 1px solid var(--line); }
 .workflow li::marker { font-weight: 800; color: var(--orange); }
 .workflow p, .contact-card p, address { margin-top: .9rem; }
 .contact-card { border: 1px solid var(--line); border-radius: 6px; padding: 1.5rem; overflow-wrap: anywhere; }
+.contact-grid { align-items: start; }
+.contact-card ul { padding-left: 1.25rem; margin-bottom: 0; color: var(--muted); }
+#business-enquiries { scroll-margin-top: 1.5rem; }
 address { font-style: normal; }
 .footer { border-top: 1px solid var(--line); padding-block: 1.5rem; }
 .footer-brand { font-weight: 760; }
@@ -76,12 +84,12 @@ address { font-style: normal; }
   .header nav { width: 100%; order: 3; }
   .hero-grid { grid-template-columns: 1fr; padding-bottom: 1.5rem; }
   .hero-copy { padding-right: 0; }
-  .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .product-grid, .benefit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 520px) {
   .wrap { width: calc(100% - 2rem); }
   .section { padding-block: 2.75rem; }
-  .split, .contact-grid { grid-template-columns: 1fr; }
+  .split, .contact-grid, .benefit-grid { grid-template-columns: 1fr; }
   .footer-inner { align-items: start; flex-direction: column; }
   .header nav, .footer nav { gap: .6rem 1rem; }
   .product-card { padding: .85rem; }

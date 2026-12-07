@@ -5,10 +5,10 @@ export const navigation = [
 ];
 
 export const products = [
-  { id: 'refrigerators', name: 'Refrigerators', icon: '❄', description: 'Plan a private-label refrigeration range around the capacities, formats and price points your customers need.' },
-  { id: 'washing-machines', name: 'Washing Machines', icon: '◉', description: 'Define a laundry range by load capacity, machine format and the features your market values.' },
-  { id: 'air-conditioners', name: 'Air Conditioners', icon: '≋', description: 'Scope residential cooling products around the required cooling capacity, installation format and market requirements.' },
-  { id: 'speakers', name: 'Speakers', icon: '◖', description: 'Explore portable speakers and soundbars for your branded audio range.' },
+  { id: 'refrigerators', name: 'Refrigerators', icon: '❄', description: 'Plan a private-label refrigeration range around the capacities, formats and price points your customers need.', brief: 'preferred capacity, door configuration and target price point.' },
+  { id: 'washing-machines', name: 'Washing Machines', icon: '◉', description: 'Define a laundry range by load capacity, machine format and the features your market values.', brief: 'load capacity, preferred machine format and priority features.' },
+  { id: 'air-conditioners', name: 'Air Conditioners', icon: '≋', description: 'Scope residential cooling products around the required cooling capacity, installation format and market requirements.', brief: 'cooling capacity, installation format and target market.' },
+  { id: 'speakers', name: 'Speakers', icon: '◖', description: 'Explore portable speakers and soundbars for your branded audio range.', brief: 'portable speaker or soundbar format, connectivity and intended use.' },
 ];
 
 export const workflow = [
