@@ -1,0 +1,7 @@
+node_modules/
+.next/
+out/
+.env*
+/client-doc/
+
+/task_progress.md
