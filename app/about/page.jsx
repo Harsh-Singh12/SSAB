@@ -15,6 +15,16 @@ export default function About() {
       </div>
       <div className="actions"><a className="text-link" href="/how-we-work/">See how we work <span aria-hidden="true">→</span></a></div>
     </section>
+    <section className="wrap leadership" aria-labelledby="vippan">
+      <img src="/mr-vippan.webp" alt="Mr. Vippan" width="800" height="809" loading="lazy" />
+      <div>
+        <p className="label">Leadership</p>
+        <h2 id="vippan">Mr. Vippan</h2>
+        <p>Mr. Vippan has more than 25 years of experience in heating, ventilation and air conditioning (HVAC). He has led teams across product marketing, sales, supply chain management, operations, sourcing and vendor management.</p>
+        <p>His work spans room air conditioners, cassette and ducted units, and VRF/VRV systems. He helped popularise the one-way cassette in India, where it became a preferred option for VRF/VRV installations.</p>
+        <p>His knowledge of appliance features and installation helps him match systems to customer needs and identify opportunities in a changing market.</p>
+      </div>
+    </section>
     <ContactBanner />
   </>;
 }

@@ -20,7 +20,7 @@ export default function Home() {
             <a className="text-link" href="/products/">Explore products <span aria-hidden="true">→</span></a>
           </div>
         </div>
-        <img className="hero-visual" src="/appliance-collection.webp" alt="Illustrative collection of unbranded appliances" width="1440" height="960" fetchPriority="high" />
+        <img className="hero-visual" src="/appliance-collection.webp" alt="Illustrative collection of appliances including a refrigerator, washers, an air conditioner, speakers and kitchen appliances" width="1440" height="960" fetchPriority="high" />
       </div>
     </section>
     <section className="wrap section" aria-labelledby="portfolio">
