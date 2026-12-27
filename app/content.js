@@ -1,7 +1,7 @@
 export const company = 'SSAB Appliances Private Limited';
 export const navigation = [
   ['Home', '/'], ['About', '/about/'], ['Products', '/products/'],
-  ['How We Work', '/how-we-work/'], ['Contact', '/contact/'],
+  ['How We Work', '/how-we-work/'],
 ];
 
 export const products = [

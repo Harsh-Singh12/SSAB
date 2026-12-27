@@ -1,6 +1,6 @@
 import { ContactBanner, Intro, ProductLinks } from '../components';
 import { products } from '../content';
-import { enquiryLink } from '../enquiries';
+import { contacts, enquiryLink } from '../enquiries';
 
 export const metadata = {
   title: 'Products',
@@ -18,7 +18,14 @@ export default function Products() {
           <div>
             <p>{description}</p>
             <p><strong>Include in your brief:</strong> {brief}</p>
-            <a className="text-link" href={enquiryLink(name)}>Enquire about {name.toLowerCase()} <span aria-hidden="true">↗</span></a>
+            <details className="enquiry-options">
+              <summary>Enquire about {name.toLowerCase()}</summary>
+              {contacts.map(({ name: contactName, email }) => (
+                <a key={email} className="text-link" href={enquiryLink(email, name)}>
+                  Email {contactName} <span aria-hidden="true">↗</span>
+                </a>
+              ))}
+            </details>
           </div>
         </article>
       )}</div>

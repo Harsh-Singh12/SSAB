@@ -1,6 +1,6 @@
 import { Intro } from '../components';
 import { company } from '../content';
-import { enquiryEmail, enquiryLink, enquiryPhone } from '../enquiries';
+import { contacts, enquiryLink } from '../enquiries';
 
 export const metadata = {
   title: 'Contact',
@@ -13,10 +13,13 @@ export default function Contact() {
     <section className="wrap section contact-grid" aria-label="Contact details">
       <div className="contact-card" id="business-enquiries">
         <h2>Business enquiries</h2>
-        {enquiryEmail && <p><a className="button" href={enquiryLink()}>Email your sourcing brief <span aria-hidden="true">↗</span></a></p>}
-        {enquiryEmail && <p><a className="text-link" href={enquiryEmail.href}>{enquiryEmail.label}</a></p>}
-        {enquiryPhone && <p><a className="text-link" href={enquiryPhone.href}>{enquiryPhone.label}</a></p>}
-        {!enquiryEmail && !enquiryPhone && <p>Direct enquiry details will be added here once confirmed.</p>}
+        {contacts.map(({ name, email, phone }) => (
+          <div className="contact-person" key={email}>
+            <h3>{name}</h3>
+            <a className="text-link" href={enquiryLink(email)}>{email}</a>
+            <a className="text-link" href={'tel:' + phone.replaceAll(' ', '')}>{phone}</a>
+          </div>
+        ))}
         <h3>What to include in your brief</h3>
         <ul>
           <li>Company name and target market</li>
