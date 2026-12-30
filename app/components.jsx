@@ -5,7 +5,7 @@ export function Intro({ label, title, children }) {
 }
 
 export function ProductLinks() {
-  return <div className="product-grid">{products.map(({ id, name, icon }) =>
+  return <div className="product-grid">{[...products, { id: "upcoming", name: "Upcoming Products", icon: "＋" }].map(({ id, name, icon }) =>
     <a key={id} className="product-card" href={'/products/#' + id}>
       <span className="product-icon" aria-hidden="true">{icon}</span>
       <strong>{name}</strong><span className="arrow" aria-hidden="true">↗</span>

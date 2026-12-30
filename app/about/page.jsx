@@ -15,15 +15,41 @@ export default function About() {
       </div>
       <div className="actions"><a className="text-link" href="/how-we-work/">See how we work <span aria-hidden="true">→</span></a></div>
     </section>
-    <section className="wrap leadership" aria-labelledby="vippan">
-      <img src="/mr-vippan.webp" alt="Mr. Vippan" width="800" height="809" loading="lazy" />
-      <div>
-        <p className="label">Leadership</p>
-        <h2 id="vippan">Mr. Vippan</h2>
-        <p>Mr. Vippan has more than 25 years of experience in heating, ventilation and air conditioning (HVAC). He has led teams across product marketing, sales, supply chain management, operations, sourcing and vendor management.</p>
-        <p>His work spans room air conditioners, cassette and ducted units, and VRF/VRV systems. He helped popularise the one-way cassette in India, where it became a preferred option for VRF/VRV installations.</p>
-        <p>His knowledge of appliance features and installation helps him match systems to customer needs and identify opportunities in a changing market.</p>
+    <section className="wrap board" aria-labelledby="board-title">
+      <h2 id="board-title">Board of Directors</h2>
+      <div className="board-grid">
+        {['Kavita Kumarri', 'Shubhita Khandelwal'].map(name => (
+          <article className="board-member" key={name}>
+            <span aria-hidden="true">{name.split(' ').map(word => word[0]).join('')}</span>
+            <div>
+              <h3>Ms. {name}</h3>
+              <p className="label">Director</p>
+            </div>
+          </article>
+        ))}
       </div>
+    </section>
+    <section className="wrap executives" aria-labelledby="executive-title">
+      <h2 id="executive-title">Executive Directors</h2>
+      <section className="leadership" aria-labelledby="nandkishor">
+        <img src="/nandkishor.jpeg" alt="Mr. Nandkishor Khandelwal" width="738" height="1600" loading="lazy" style={{ objectPosition: 'center 60%' }} />
+        <div>
+          <p className="label">Executive Director</p>
+          <h3 id="nandkishor">Mr. Nandkishor Khandelwal</h3>
+          <p>Mr. Khandelwal brings 40 years of experience in purchasing and sourcing to SSAB. He spent 30 years at Videocon and five years at EPACK Durable, holding senior roles at both companies.</p>
+          <p>He works with manufacturers and customers to resolve procurement challenges, from finding suitable suppliers to matching production capabilities with customer requirements.</p>
+        </div>
+      </section>
+      <section className="leadership" aria-labelledby="vippan">
+        <img src="/mr-vippan.webp" alt="Mr. Vippan" width="800" height="809" loading="lazy" />
+        <div>
+          <p className="label">Executive Director</p>
+          <h3 id="vippan">Mr. Vippan</h3>
+          <p>Mr. Vippan has more than 25 years of experience in heating, ventilation and air conditioning (HVAC). He has led teams across product marketing, sales, supply chain management, operations, sourcing and vendor management.</p>
+          <p>His work spans room air conditioners, cassette and ducted units, and VRF/VRV systems. He helped popularise the one-way cassette in India, where it became a preferred option for VRF/VRV installations.</p>
+          <p>His knowledge of appliance features and installation helps him match systems to customer needs and identify opportunities in a changing market.</p>
+        </div>
+      </section>
     </section>
     <ContactBanner />
   </>;

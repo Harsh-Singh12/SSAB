@@ -1,35 +1,32 @@
-import { ContactBanner, Intro, ProductLinks } from '../components';
-import { products } from '../content';
-import { contacts, enquiryLink } from '../enquiries';
+import { products, upcomingProducts } from '../content';
+import ProductEnquiry from './ProductEnquiry';
 
 export const metadata = {
   title: 'Products',
-  description: 'Explore SSAB’s private-label refrigerators, washing machines, air conditioners and speakers, and discuss requirements for your range.',
+  description: 'Explore private-label appliances and speakers. Ask about upcoming ice makers, coffee makers and washing machines.',
 };
 
 export default function Products() {
-  return <>
-    <Intro label="Product portfolio" title="Appliances for your own brand">Choose a category and tell us what you need for your market.</Intro>
-    <section className="wrap section" aria-label="Product categories">
-      <ProductLinks />
-      <div className="details">{products.map(({ id, name, description, brief }) =>
-        <article id={id} className="detail split" key={id}>
-          <h2>{name}</h2>
-          <div>
-            <p>{description}</p>
-            <p><strong>Include in your brief:</strong> {brief}</p>
-            <details className="enquiry-options">
-              <summary>Enquire about {name.toLowerCase()}</summary>
-              {contacts.map(({ name: contactName, email }) => (
-                <a key={email} className="text-link" href={enquiryLink(email, name)}>
-                  Email {contactName} <span aria-hidden="true">↗</span>
-                </a>
-              ))}
-            </details>
-          </div>
-        </article>
-      )}</div>
+  return <section className="wrap catalogue" aria-labelledby="catalogue-title">
+    <p className="label">Private-label sourcing</p>
+    <h1 id="catalogue-title">Products for your brand</h1>
+    <Gallery items={products} />
+    <section id="upcoming" aria-labelledby="upcoming-title">
+      <h2 id="upcoming-title">Upcoming Products</h2>
+      <Gallery items={upcomingProducts} upcoming />
     </section>
-    <ContactBanner />
-  </>;
+    <p className="catalogue-contact">Planning a range across multiple categories? <a className="text-link" href="/contact/#business-enquiries">Contact our team →</a></p>
+  </section>;
+}
+
+function Gallery({ items, upcoming = false }) {
+  return <div className="product-gallery">
+    {items.map(product => (
+      <article className="product-scene" id={product.id} key={product.id}>
+        <img src={'/' + product.id + '.webp'} alt="" width="623" height="623" />
+        <h2>{product.name}</h2>
+        <ProductEnquiry product={product} upcoming={upcoming} />
+      </article>
+    ))}
+  </div>;
 }
