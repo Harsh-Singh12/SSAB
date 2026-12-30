@@ -51,7 +51,7 @@ nav a[aria-current="page"], nav a:hover, .text-link:hover { text-decoration: und
 .benefit-grid h3 { margin: 0 0 .4rem; font-size: 1.05rem; }
 .benefit-grid p { color: var(--muted); }
 .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 1.2rem; flex-wrap: wrap; margin-bottom: 1.7rem; }
-.product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: .8rem; }
+.product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; }
 .product-card { display: grid; position: relative; gap: 1rem; border: 1px solid var(--line); padding: 1.25rem; border-radius: 5px; }
 .product-card:hover { background: var(--panel); border-color: var(--accent); }
 .product-icon { font-size: 1.65rem; display: grid; place-items: center; background: var(--panel); color: var(--accent); width: 2.6rem; height: 2.6rem; border-radius: 4px; }
@@ -63,7 +63,6 @@ nav a[aria-current="page"], nav a:hover, .text-link:hover { text-decoration: und
 .split, .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 3rem; }
 .split p, .workflow p, .contact-card p, address { color: var(--muted); }
 .split .text-link { display: inline-block; margin-top: 1rem; }
-.details { margin-top: 2.5rem; }
 .detail { padding-block: 1.75rem; border-top: 1px solid var(--line); scroll-margin-top: 1.5rem; }
 .workflow { margin: 0 0 2rem; padding-left: 2em; display: grid; gap: 1.5rem; }
 .workflow li { padding: 0 0 1.5rem .75rem; border-bottom: 1px solid var(--line); }
@@ -80,20 +79,50 @@ address { font-style: normal; }
 .contact-person { border-bottom: 1px solid var(--line); padding-block: 1rem; }
 .contact-person h3 { margin: 0 0 .4rem; }
 .contact-person a { display: block; width: fit-content; padding-block: .2rem; }
-.enquiry-options { margin-top: 1rem; }
-.enquiry-options summary { cursor: pointer; color: var(--accent); font-weight: 700; }
-.enquiry-options summary:focus-visible { outline: 3px solid var(--gold); outline-offset: 5px; }
-.enquiry-options .text-link { display: block; width: fit-content; }
-.leadership { display: grid; grid-template-columns: minmax(0, 1fr) 2fr; gap: 3rem; align-items: center; margin-bottom: 4rem; }
+.catalogue { padding-block: clamp(2rem, 4vw, 4rem); }
+.catalogue h1 { font-size: clamp(2rem, 4vw, 3.6rem); }
+.catalogue-contact { margin-top: 2rem; color: var(--muted); }
+#upcoming { margin-top: 3rem; padding-top: 2.5rem; border-top: 1px solid var(--line); scroll-margin-top: 1rem; }
+.product-gallery { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.25rem; margin-top: 2rem; }
+.product-scene { width: calc((100% - 2.5rem) / 3); position: relative; container-type: inline-size; background: #f3e2ce; color: #202126; border-radius: 8px; overflow: hidden; scroll-margin-top: 1rem; }
+.product-scene img { display: block; width: 100%; height: auto; }
+.product-scene > h2, .enquire { position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap; }
+.product-scene > h2 { top: 6%; font-size: 6cqw; letter-spacing: -.035em; }
+.product-scene button { border: 0; cursor: pointer; font-family: inherit; }
+.product-scene button:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.enquire { top: 15%; padding: 0 5cqw; min-height: clamp(40px, 10cqw, 48px); font-size: clamp(.82rem, 3cqw, 1rem); }
+.product-scene button.enquire:focus-visible { outline-color: var(--page); }
+.product-dialog { background: var(--panel); color: var(--ink); width: min(31rem, 94vw); padding: clamp(1rem, 4vw, 2rem); border-radius: 12px; border: 1px solid var(--line); }
+.product-dialog::backdrop { background: rgb(2 11 25 / 75%); }
+.product-dialog form { position: absolute; right: .6rem; top: .5rem; }
+.product-dialog button { background: transparent; color: white; font-size: 1.6rem; width: 44px; height: 44px; }
+.product-dialog h2 { font-size: 2rem; margin-bottom: 1rem; }
+.product-dialog p:not(.label) { color: var(--muted); margin-bottom: 1.25rem; }
+.enquiry-contact { display: grid; grid-template-columns: 1fr auto; align-items: center; border-top: 1px solid var(--line); padding-top: 1rem; margin-top: 1rem; }
+.enquiry-contact .button { grid-area: 1 / 2 / 3; padding: .8rem 1rem; }
+@media (max-width: 1000px) {
+  .product-scene { width: calc((100% - 1.25rem) / 2); }
+}
+@media (max-width: 680px) {
+  .product-scene { width: 100%; }
+}
+.board { border-block: 1px solid var(--line); padding-block: 3rem; margin-bottom: 3rem; }
+.board h2, .executives > h2 { margin-bottom: 2rem; }
+.board-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1.25rem; }
+.board-member { display: flex; align-items: center; gap: 1.25rem; padding: clamp(1rem, 3vw, 2rem); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+.board-member > span { display: grid; place-items: center; flex: 0 0 clamp(3rem, 6vw, 4.5rem); aspect-ratio: 1; border-radius: 50%; background: var(--page); color: var(--accent); font-weight: 650; font-size: 1.25rem; }
+.board-member h3 { margin: 0; font-size: clamp(1.1rem, 2vw, 1.5rem); line-height: 1.25; letter-spacing: -.025em; }
+.board-member .label { margin: .45rem 0 0; }
+.leadership { display: grid; grid-template-columns: minmax(0, 240px) 1fr; gap: 3rem; align-items: center; margin-bottom: 4rem; }
 .leadership img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 28% top; border-radius: 7px; }
-.leadership h2 { margin-bottom: 1rem; }
+.leadership h3 { margin: 0 0 1rem; font-size: clamp(1.5rem, 2.5vw, 2rem); line-height: 1.15; letter-spacing: -.035em; }
 .leadership p:not(.label) { color: var(--muted); }
 .footer p { color: var(--muted); font-size: .82rem; }
 @media (max-width: 800px) {
   .header-inner { flex-wrap: wrap; justify-content: space-between; padding-block: 1rem; }
   .header nav { width: 100%; order: 3; }
   .leadership { grid-template-columns: 1fr; gap: 1.5rem; }
-  .leadership img { max-width: 320px; }
+  .leadership img { max-width: 200px; }
   .hero-grid { grid-template-columns: 1fr; padding-bottom: 1.5rem; }
   .hero-copy { padding-right: 0; }
   .product-grid, .benefit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

@@ -3,7 +3,7 @@ export const contacts = [
   { name: 'Mr. Vippan', email: 'vippan.r@ssabapp.com', phone: '+91 99585 87456' },
 ];
 
-export function enquiryLink(email, product) {
+export function enquiryLink(email, product, brief) {
   const subject = product ? `Private-label enquiry — ${product}` : 'Private-label sourcing enquiry';
   const body = [
     'Company:',
@@ -11,7 +11,7 @@ export function enquiryLink(email, product) {
     'Target market:',
     'Expected order volume:',
     'Target launch date:',
-    'Product requirements:',
+    brief ? 'Product requirements (' + brief.replace(/\.$/, '') + '):' : 'Product requirements:',
   ].join('\r\n');
 
   return `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
